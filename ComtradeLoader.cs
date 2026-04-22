@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Wisp.Comtrade;
+﻿using Wisp.Comtrade;
 using Wisp.Comtrade.Models;
 
 //Загрузка данных из COMTRADE(читает CFG и DAT;извлекает аналоговый канал напряжения;создаёт временную шкалу;возвращает массив мгновенных значений)
@@ -22,10 +17,7 @@ namespace Практическое_задание
 
         public void Load(string cfgPath)
         {
-            // Загружаем конфигурацию
             _cfg = new ConfigurationHandler(cfgPath);
-
-            // Загружаем данные
             _reader = new RecordReader(cfgPath);
 
             SamplingRate = _cfg.SampleRates[0].SamplingFrequency;
